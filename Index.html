@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Physics: Current Electricity | Form Three Interactive Lesson</title>
+    <!-- Google Fonts for clean typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #f5f7fc 0%, #eef2f8 100%);
+            color: #1a2634;
+            line-height: 1.5;
+            padding: 2rem 1.5rem;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(0px);
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0,0,0,0.2);
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        /* header section */
+        .hero {
+            background: linear-gradient(135deg, #0b2b3b 0%, #1a4a6f 100%);
+            padding: 2rem 2.5rem;
+            color: white;
+            border-bottom: 4px solid #ffb347;
+        }
+
+        .hero h1 {
+            font-size: 2.3rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .hero h1 i {
+            background: #ffb347;
+            padding: 10px;
+            border-radius: 50%;
+            color: #0b2b3b;
+            font-size: 1.6rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-top: 0.8rem;
+            opacity: 0.9;
+            max-width: 80%;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #ffb34720;
+            backdrop-filter: blur(4px);
+            border-radius: 40px;
+            padding: 0.3rem 1rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-top: 0.8rem;
+            border: 1px solid #ffb34780;
+        }
+
+        /* main grid: theory + interactive */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 0.9fr;
+            gap: 2rem;
+            padding: 2rem 2.5rem;
+        }
+
+        @media (max-width: 880px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 1.8rem;
+                padding: 1.5rem;
+            }
+            .hero p {
+                max-width: 100%;
+            }
+            body {
+                padding: 1rem;
+            }
+        }
+
+        /* cards */
+        .theory-card, .sim-card, .formula-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .theory-card:hover, .sim-card:hover, .formula-card:hover {
+            box-shadow: 0 15px 30px -10px rgba(0,0,0,0.12);
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 600;
+            border-left: 5px solid #ffb347;
+            padding-left: 1rem;
+            margin-bottom: 1.2rem;
+            color: #0f3b4f;
+        }
+
+        .subsection {
+            margin-top: 1.5rem;
+        }
+
+        .subsection h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #1e4a6e;
+        }
+
+        .definition {
+            background: #f0f7ff;
+            padding: 1rem 1.2rem;
+            border-radius: 1rem;
+            border-left: 4px solid #1e88e5;
+            margin: 1rem 0;
+        }
+
+        .equation {
+            background: #fef7e0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.1rem;
+            padding: 0.6rem 1rem;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 500;
+            margin: 1rem 0;
+            border: 1px solid #ffdd99;
+        }
+
+        .ohms-law-box {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .law-item {
+            background: #eef2fa;
+            border-radius: 1rem;
+            padding: 0.6rem 1rem;
+            text-align: center;
+            flex: 1;
+            min-width: 100px;
+        }
+
+        /* interactive panel */
+        .sim-card {
+            background: #ffffff;
+        }
+
+        .circuit-diagram {
+            background: #f8fafd;
+            border-radius: 1rem;
+            padding: 1rem;
+            text-align: center;
+            border: 1px dashed #bdd4e7;
+            margin-bottom: 1.2rem;
+        }
+
+        .voltage-slider, .resistance-slider {
+            margin: 1.2rem 0;
+        }
+
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 500;
+            margin-bottom: 0.4rem;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 6px;
+            -webkit-appearance: none;
+            background: #d1dbe8;
+            border-radius: 10px;
+            outline: none;
+        }
+
+        input[type="range"]:focus {
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            background: #ffb347;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            border: none;
+        }
+
+        .value-badge {
+            background: #1e4a6f;
+            color: white;
+            padding: 0.2rem 0.8rem;
+            border-radius: 24px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .current-result {
+            background: #0b2b3b;
+            border-radius: 1rem;
+            padding: 1rem;
+            text-align: center;
+            margin: 1rem 0;
+            color: white;
+        }
+
+        .current-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: 1px;
+        }
+
+        .unit-sub {
+            font-size: 1rem;
+            font-weight: normal;
+        }
+
+        .explain-text {
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            color: #d4e6f1;
+        }
+
+        .quiz-area {
+            background: #fef9e6;
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-top: 1.5rem;
+            border-left: 4px solid #ffb347;
+        }
+
+        .quiz-question {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .quiz-options {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 0.7rem 0;
+        }
+
+        .quiz-btn {
+            background: white;
+            border: 1px solid #ccd7e6;
+            padding: 0.4rem 1rem;
+            border-radius: 2rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .quiz-btn:hover {
+            background: #ffb34720;
+            border-color: #ffb347;
+        }
+
+        .feedback {
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+
+        hr {
+            margin: 1rem 0;
+            border: none;
+            height: 1px;
+            background: #e2e8f0;
+        }
+
+        footer {
+            background: #e9edf2;
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.8rem;
+            color: #4a627a;
+            border-top: 1px solid #dce3ec;
+        }
+        i.icon-text {
+            margin-right: 6px;
+        }
+        @media (max-width: 550px) {
+            .hero h1 { font-size: 1.8rem; }
+            .section-title { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <h1>
+            <i class="fas fa-bolt"></i> 
+            Current Electricity
+        </h1>
+        <p>Form Three Physics | Ohm's Law, Resistance, Voltage & Current — Interactive Learning Module</p>
+        <div class="badge"><i class="fas fa-microchip"></i>  DC Circuits · Fundamentals · Interactive Simulator</div>
+    </div>
+
+    <div class="content-grid">
+        <!-- LEFT COLUMN: Theory & Key Concepts -->
+        <div class="theory-card">
+            <div class="section-title"><i class="fas fa-lightbulb"></i> Core Concepts</div>
+            
+            <div class="subsection">
+                <h3><i class="fas fa-fw fa-charging-station"></i> Electric Current (I)</h3>
+                <p>Current is the rate of flow of electric charge through a conductor. Measured in <strong>Amperes (A)</strong>.</p>
+                <div class="equation">I = Q / t &nbsp;&nbsp; (where Q = charge in coulombs, t = time in seconds)</div>
+                <p>Conventional current flows from positive to negative terminal.</p>
+            </div>
+
+            <div class="subsection">
+                <h3><i class="fas fa-fw fa-tachometer-alt"></i> Voltage (V)</h3>
+                <p>Voltage (potential difference) is the energy per unit charge, measured in <strong>Volts (V)</strong>. It drives the current around a circuit.</p>
+                <div class="equation">V = E / Q &nbsp; (Energy / Charge)</div>
+            </div>
+
+            <div class="subsection">
+                <h3><i class="fas fa-fw fa-chart-line"></i> Resistance (R)</h3>
+                <p>Resistance opposes the flow of current. Measured in <strong>Ohms (Ω)</strong>. It depends on material, length, cross-section, and temperature.</p>
+                <div class="definition">
+                    <i class="fas fa-gavel"></i> <strong>Ohm's Law:</strong> For a metallic conductor at constant temperature, the current through it is directly proportional to the voltage across it.
+                </div>
+                <div class="ohms-law-box">
+                    <div class="law-item"><strong>V = I × R</strong></div>
+                    <div class="law-item"><strong>I = V / R</strong></div>
+                    <div class="law-item"><strong>R = V / I</strong></div>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3><i class="fas fa-fw fa-calculator"></i> Resistivity & Series/Parallel</h3>
+                <p><strong>Resistance in series:</strong> R<sub>total</sub> = R₁ + R₂ + R₃ + ...<br>
+                <strong>Resistance in parallel:</strong> 1/R<sub>total</sub> = 1/R₁ + 1/R₂ + 1/R₃ + ...</p>
+                <p>Ohm's law applies to each component. Power dissipated: <strong>P = V × I = I²R = V²/R</strong> (Watts).</p>
+            </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Interactive Simulator + Quick Quiz -->
+        <div class="sim-card">
+            <div class="section-title"><i class="fas fa-sliders-h"></i> Ohm's Law Simulator</div>
+            <p style="margin-bottom: 1rem;">Adjust voltage and resistance to see how current changes in a simple DC circuit.</p>
+            
+            <!-- schematic representation -->
+            <div class="circuit-diagram">
+                <i class="fas fa-battery-full" style="font-size: 1.8rem; color: #2c7a4d;"></i> 
+                <span style="font-size: 1.5rem;"> ── </span> 
+                <i class="fas fa-lightbulb" style="font-size: 1.6rem; color: #ffaa33;"></i> 
+                <span style="font-size: 1.2rem;"> &nbsp; R </span>
+                <div><small>Simple series circuit: Battery → Resistor → Current I</small></div>
+            </div>
+            
+            <!-- Voltage control -->
+            <div class="voltage-slider">
+                <div class="slider-label">
+                    <span><i class="fas fa-battery-half"></i> Voltage (V) :</span>
+                    <span id="voltageValue" class="value-badge">6.0 V</span>
+                </div>
+                <input type="range" id="voltageSlider" min="0" max="24" step="0.1" value="9.0">
+            </div>
+            
+            <!-- Resistance control -->
+            <div class="resistance-slider">
+                <div class="slider-label">
+                    <span><i class="fas fa-microchip"></i> Resistance (Ω) :</span>
+                    <span id="resistanceValue" class="value-badge">300 Ω</span>
+                </div>
+                <input type="range" id="resistanceSlider" min="10" max="1000" step="5" value="300">
+            </div>
+            
+            <!-- Current result dynamic -->
+            <div class="current-result">
+                <i class="fas fa-waveform"></i> Calculated Current (I)
+                <div class="current-value" id="currentDisplay">0.030 A</div>
+                <div class="explain-text">Using Ohm's Law: I = V / R</div>
+            </div>
+            
+            <!-- Additional info: power -->
+            <div style="display: flex; justify-content: space-between; margin-top: 0.5rem; gap: 1rem;">
+                <div style="background: #eef2f5; padding: 0.5rem; border-radius: 12px; flex:1; text-align: center;">
+                    <small>Power (P)</small><br>
+                    <strong id="powerDisplay">0.27 W</strong>
+                </div>
+                <div style="background: #eef2f5; padding: 0.5rem; border-radius: 12px; flex:1; text-align: center;">
+                    <small>Ohm's law check</small><br>
+                    <strong>V = I × R</strong>
+                </div>
+            </div>
+            
+            <hr>
+            
+            <!-- Quick quiz: interactive check understanding -->
+            <div class="quiz-area">
+                <div class="quiz-question"><i class="fas fa-question-circle"></i> ⚡ Quick Check: If voltage across a 200 Ω resistor is 12 V, what is the current?</div>
+                <div class="quiz-options">
+                    <button class="quiz-btn" data-quiz="opt1">0.06 A</button>
+                    <button class="quiz-btn" data-quiz="opt2">2.4 A</button>
+                    <button class="quiz-btn" data-quiz="opt3">0.5 A</button>
+                    <button class="quiz-btn" data-quiz="opt4">2400 mA</button>
+                </div>
+                <div id="quizFeedback" class="feedback"></div>
+                <div style="margin-top: 12px; font-size:0.8rem; text-align:right;">
+                    <i class="fas fa-lightbulb"></i> Hint: I = V / R
+                </div>
+            </div>
+            
+            <!-- extra tip -->
+            <div style="margin-top: 1rem; background: #eef2fa; padding: 0.7rem; border-radius: 12px;">
+                <i class="fas fa-info-circle"></i> <strong>Did you know?</strong> The current through a conductor is directly proportional to voltage when resistance is constant — Ohm's law at work!
+            </div>
+        </div>
+    </div>
+    
+    <!-- Additional formula & comparison row -->
+    <div style="padding: 0rem 2rem 2rem 2rem;">
+        <div class="formula-card" style="background: #fafcff;">
+            <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: space-between; align-items: center;">
+                <div><i class="fas fa-chart-simple" style="font-size: 1.8rem; color: #ffb347;"></i></div>
+                <div><strong>🔋 Series vs Parallel:</strong> In series, current same, voltage divides. In parallel, voltage same, current divides.</div>
+                <div><strong>📐 Key formulas:</strong> Q = It | E = VIt | P = VI</div>
+                <div><i class="fas fa-ruler-combined"></i> Resistivity: R = ρL/A</div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <i class="fas fa-atom"></i> Physics Form Three — Current Electricity • Interactive Ohm's Law Simulator • Understand the relationship between V, I, and R.
+    </footer>
+</div>
+
+<script>
+    // DOM elements
+    const voltageSlider = document.getElementById('voltageSlider');
+    const resistanceSlider = document.getElementById('resistanceSlider');
+    const voltageSpan = document.getElementById('voltageValue');
+    const resistanceSpan = document.getElementById('resistanceValue');
+    const currentDisplaySpan = document.getElementById('currentDisplay');
+    const powerSpan = document.getElementById('powerDisplay');
+    
+    // Quiz elements
+    const quizBtns = document.querySelectorAll('.quiz-btn');
+    const quizFeedback = document.getElementById('quizFeedback');
+    
+    // Helper to update current and power
+    function updateCurrentAndPower() {
+        let voltage = parseFloat(voltageSlider.value);
+        let resistance = parseFloat(resistanceSlider.value);
+        
+        // prevent division by zero (resistance min is 10 so safe)
+        let current = voltage / resistance;
+        // round to 4 significant figures for readability
+        let currentRounded = current.toFixed(4);
+        // format display: if current >= 0.001, show A; if smaller show mA
+        let currentFormatted = "";
+        if (current < 0.001) {
+            currentFormatted = (current * 1000).toFixed(2) + " mA";
+        } else if (current < 0.01) {
+            currentFormatted = current.toFixed(4) + " A";
+        } else {
+            currentFormatted = current.toFixed(3) + " A";
+        }
+        // but better: show both sometimes
+        if (current < 0.0001 && current !== 0) {
+            currentFormatted = (current * 1000000).toFixed(2) + " µA";
+        } else if (current < 0.1 && current !== 0) {
+            if (current * 1000 < 100) currentFormatted = (current * 1000).toFixed(1) + " mA";
+            else currentFormatted = (current * 1000).toFixed(0) + " mA";
+        }
+        // Special formatting for high precision 
+        if (current >= 0.1) {
+            currentFormatted = current.toFixed(3) + " A";
+        }
+        // show scientific if too small? but fine
+        
+        // Power P = V * I
+        let power = voltage * current;
+        let powerFormatted = power.toFixed(2) + " W";
+        if (power < 0.01 && power > 0) powerFormatted = (power * 1000).toFixed(2) + " mW";
+        else if (power === 0) powerFormatted = "0 W";
+        
+        currentDisplaySpan.innerHTML = currentFormatted;
+        powerSpan.innerHTML = powerFormatted;
+        
+        // also update the explicit numeric current for tooltip context
+        // store data attribute for accuracy
+        return current;
+    }
+    
+    function updateLabels() {
+        let voltage = parseFloat(voltageSlider.value);
+        let resistance = parseFloat(resistanceSlider.value);
+        voltageSpan.innerText = voltage.toFixed(1) + " V";
+        resistanceSpan.innerText = resistance.toFixed(0) + " Ω";
+        updateCurrentAndPower();
+    }
+    
+    // Event listeners
+    voltageSlider.addEventListener('input', () => {
+        updateLabels();
+    });
+    resistanceSlider.addEventListener('input', () => {
+        updateLabels();
+    });
+    
+    // initialize on load
+    updateLabels();
+    
+    // QUIZ logic
+    // correct answer: V=12V, R=200Ω => I = 12/200 = 0.06 A
+    const correctAnswer = "opt1";   // 0.06 A
+    
+    quizBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const selected = btn.getAttribute('data-quiz');
+            if (selected === correctAnswer) {
+                quizFeedback.innerHTML = '<span style="color:#2b7a3e;"><i class="fas fa-check-circle"></i> ✅ Correct! I = V / R = 12V / 200Ω = 0.06 A. Great understanding!</span>';
+                quizFeedback.style.fontWeight = '500';
+            } else {
+                let feedbackMsg = '';
+                if (selected === 'opt2') feedbackMsg = '❌ 2.4 A would be V × R, not I = V/R. Try again!';
+                else if (selected === 'opt3') feedbackMsg = '❌ 0.5 A = 12/24? Check division: 12/200 = 0.06 A.';
+                else if (selected === 'opt4') feedbackMsg = '❌ 2400 mA = 2.4 A. That would need 480V across 200Ω. Remember I = V/R.';
+                else feedbackMsg = '❌ Not quite. Use Ohm\'s law: I = V / R = 12 / 200 = 0.06 A.';
+                quizFeedback.innerHTML = `<span style="color:#b33;"><i class="fas fa-times-circle"></i> ${feedbackMsg}</span>`;
+            }
+            // auto-clear after 4 seconds? optional, but fine
+            setTimeout(() => {
+                if (quizFeedback.innerHTML !== '') {
+                    // keep if user clicks again reset later but it's fine
+                }
+            }, 4000);
+        });
+    });
+    
+    // Bonus: add interactive dynamic hint when sliders move to show real-time law verification
+    function updateOhmCheck() {
+        let voltage = parseFloat(voltageSlider.value);
+        let resistance = parseFloat(resistanceSlider.value);
+        let current = voltage / resistance;
+        let computedVoltage = current * resistance;
+        // small subtle verification not intrusive, but we can show a tiny tooltip? no, but we show consistency.
+        // but we already show current; user can multiply I*R and compare with voltage.
+        // add a small dynamic consistency note optional: inside the power row? leave as is.
+        const ohmCheckSpan = document.querySelector('.current-result .explain-text');
+        if (Math.abs(voltage - computedVoltage) < 0.01) {
+            // all good
+        }
+    }
+    
+    // override updateLabels with extra consistency logging, but it's fine
+    const origUpdate = updateLabels;
+    window.updateLabels = function() {
+        origUpdate();
+        updateOhmCheck();
+    };
+    updateLabels();
+    
+    // also refresh on any change
+    voltageSlider.addEventListener('change', updateOhmCheck);
+    resistanceSlider.addEventListener('change', updateOhmCheck);
+    
+    // reset quiz feedback on new attempt? but multiple attempts fine, we don't auto-reset so they see feedback each click
+    // Also add second interactive real world example: default nice values
+    
+    // optional extra: educational note about the simulator
+    console.log("Physics Current Electricity Module Loaded | Ohm's Law Interactive");
+</script>
+</body>
+</html>
